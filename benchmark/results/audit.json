@@ -1,0 +1,15 @@
+{
+  "cases": 200,
+  "pairs": 100,
+  "families": 20,
+  "once_per_pair": {
+    "distinct_cards": 900,
+    "tickets": 1410,
+    "aliases": 510,
+    "transient": 160,
+    "stale": 23,
+    "target_расхождение": 48,
+    "target_запись": 17,
+    "target_обновление": 35
+  }
+}

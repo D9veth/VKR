@@ -1,0 +1,15 @@
+{
+  "protocol": "sverka-1",
+  "model": "Mistral-7B-Instruct-v0.3-Q4_K_M.gguf",
+  "weights": "1270d22c0fbb3d092fb725d4d96c457b7b687a5f5a715abe1e818da303e562b6",
+  "llama_cpp_python": "0.3.38",
+  "seed": 25126,
+  "repeats": 1,
+  "pairs": 5,
+  "budget": 60,
+  "prompt": "choice-1",
+  "temperature": 0,
+  "generation_seed": 251,
+  "gpu_layers": -1,
+  "context": 1536
+}

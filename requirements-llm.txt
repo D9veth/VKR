@@ -1,0 +1,2 @@
+# Only needed for optional local GGUF inference.
+llama-cpp-python==0.3.38

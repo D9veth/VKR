@@ -1,0 +1,46 @@
+{
+  "version": "sverka-context-1",
+  "histories": 900,
+  "per_card": 16,
+  "modes": {
+    "always": {
+      "states": 14400,
+      "calls": 14400,
+      "errors": 0,
+      "affected": 0
+    },
+    "id": {
+      "states": 14400,
+      "calls": 900,
+      "errors": 4802,
+      "affected": 664
+    },
+    "revision": {
+      "states": 14400,
+      "calls": 1800,
+      "errors": 3425,
+      "affected": 660
+    },
+    "static": {
+      "states": 14400,
+      "calls": 3574,
+      "errors": 0,
+      "affected": 0
+    },
+    "read": {
+      "states": 14400,
+      "calls": 2612,
+      "errors": 0,
+      "affected": 0
+    }
+  },
+  "schemes": {
+    "always": "Без повторного использования",
+    "id": "Только номер карточки",
+    "revision": "Номер и редакция",
+    "static": "Все поля правила",
+    "read": "Фактически прочитанные поля"
+  },
+  "fixture_hash": "c6421c17947a0bc86136a08df8e0010813636f235f7e4164731adda42805df8e",
+  "results_hash": "15091f4f0b522150cd15da32e4590f3a1ae2e53a1abd33723b70fa0abce9e34d"
+}

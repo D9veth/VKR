@@ -1,0 +1,12 @@
+{
+  "protocol": "sverka-1",
+  "seed": 25126,
+  "pairs": 5,
+  "total": 200,
+  "families": 20,
+  "files": {
+    "cases.jsonl": "856b220dbd4d6d37a45c3abfe76b77b06a79fde57a3e1068e5434b845109924e",
+    "oracle.jsonl": "e37b2f5796cce9d25bad5ecb817ee4ddf258b7a740eb786c1a3a576d0c282074",
+    "catalog.json": "c286c1b87e429338443c96e6b6fa736ce1ebe918833abcfe36e47f657fae206c"
+  }
+}

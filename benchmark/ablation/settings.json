@@ -1,0 +1,30 @@
+{
+  "protocol": "sverka-1",
+  "seed": 25126,
+  "pairs": 5,
+  "repeats": 5,
+  "budget": 60,
+  "arms": {
+    "queue": [
+      "shared",
+      "normal"
+    ],
+    "cue": [
+      "adaptive",
+      "static"
+    ],
+    "history": [
+      "adaptive",
+      "off"
+    ],
+    "both": [
+      "adaptive",
+      "normal"
+    ]
+  },
+  "calls": 36000,
+  "rows": 8000,
+  "hash": "7df569d541de2bfd3d3dffd517c2ae20ccab4dfff332e355dd62adad97b9632d",
+  "exploratory": true,
+  "includes_original": true
+}
