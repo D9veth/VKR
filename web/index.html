@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2859e7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/ui.css" />
+    <link rel="stylesheet" href="/platform.css" />
+    <title>Сверка</title>
+    <script defer src="/platform.js"></script>
+    <script defer src="/agents.js"></script>
+    <script defer src="/checks.js"></script>
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">К содержанию</a>
+    <aside id="rail"></aside>
+    <section id="workspace">
+      <header id="top"></header>
+      <main id="main" tabindex="-1"><div class="blank">Загрузка…</div></main>
+    </section>
+    <button id="shade" data-action="menu" aria-label="Закрыть меню"></button>
+    <dialog id="dialog" aria-labelledby="modalName"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <noscript>Для работы нужен JavaScript.</noscript>
+  </body>
+</html>

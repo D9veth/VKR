@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import mimetypes
 import os
@@ -60,6 +61,14 @@ FILES = {
 
 def read_data(name):
     return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def label_results():
+    values = {"original": {}, "rotated": {}}
+    with (DATA / "ablation/summary.csv").open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            values[row["setting"]][row["arm"]] = float(row["hit"])
+    return values
 
 
 def status(journal):
@@ -173,7 +182,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/pilot":
                 main = read_data("results/summary.json")
                 llm = read_data("mistral/summary.json") if (DATA / "mistral/summary.json").is_file() else None
-                return self.send(dict(base=main, model=llm))
+                return self.send(dict(base=main, model=llm, labels=label_results()))
             if path == "/api/platform":
                 return self.send(journal.platform())
             query = parse_qs(urlsplit(self.path).query, max_num_fields=12)
