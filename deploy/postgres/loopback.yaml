@@ -1,0 +1,6 @@
+# Only for the native Python launcher. Use a different Compose project from the web stack.
+services:
+  db:
+    networks: [local]
+    ports:
+      - "127.0.0.1:${SVERKA_PG_PORT:-55432}:5432"

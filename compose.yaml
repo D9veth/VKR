@@ -1,0 +1,99 @@
+name: sverka-local
+x-common: &common
+  image: sverka-lab:1.2
+  read_only: true
+  networks: [lab]
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  tmpfs: ["/tmp:size=16m,mode=1777"]
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:'+sys.argv[1]+'/ready',timeout=2)", "8765"]
+    start_period: 5s
+    start_interval: 1s
+    interval: 10s
+    timeout: 3s
+    retries: 5
+services:
+  db:
+    image: postgres:17-alpine
+    entrypoint: ["/bin/sh", "/opt/bootstrap.sh"]
+    networks: [storage]
+    environment:
+      POSTGRES_DB: sverka
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - credentials:/run/sverka
+      - ./deploy/postgres/bootstrap.sh:/opt/bootstrap.sh:ro
+      - ./deploy/k8s/init-sverka.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "sverka", "-d", "sverka"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+  web:
+    <<: *common
+    build: .
+    networks: [lab, storage, local]
+    command: ["web", "--listen", "0.0.0.0"]
+    ports: ["127.0.0.1:${SVERKA_HTTP_PORT:-8765}:8765"]
+    volumes: [credentials:/run/sverka:ro]
+    environment:
+      PGHOST: db
+      PGDATABASE: sverka
+      PGUSER: sverka
+      SVERKA_PASSWORD_FILE: /run/sverka/password
+      SVERKA_AGENTS: agents:8766
+      SVERKA_REPORTS: reports:8767
+      SVERKA_SOURCE: source:8768
+      SVERKA_STAND: stand:8769
+    depends_on:
+      db: {condition: service_healthy}
+      agents: {condition: service_healthy}
+      reports: {condition: service_healthy}
+      source: {condition: service_healthy}
+      stand: {condition: service_healthy}
+  agents:
+    <<: *common
+    command: ["agents", "--listen", "0.0.0.0"]
+    environment: {SVERKA_STAND: "stand:8769"}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8766/health',timeout=2)"]
+      start_period: 5s
+      start_interval: 1s
+      interval: 10s
+  reports:
+    <<: *common
+    command: ["reports", "--listen", "0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8767/health',timeout=2)"]
+      start_period: 5s
+      start_interval: 1s
+      interval: 10s
+  source:
+    <<: *common
+    command: ["source", "--listen", "0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8768/health',timeout=2)"]
+      start_period: 5s
+      start_interval: 1s
+      interval: 10s
+  stand:
+    <<: *common
+    command: ["stand", "--listen", "0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8769/health',timeout=2)"]
+      start_period: 5s
+      start_interval: 1s
+      interval: 10s
+volumes:
+  pgdata:
+  credentials:
+networks:
+  storage:
+    internal: true
+  lab:
+    internal: true
+  local: {}
