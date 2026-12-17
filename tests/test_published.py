@@ -9,11 +9,37 @@ from sverka.agents import run
 from sverka.benchmark import series
 from sverka.evaluation import row, summarize
 from sverka.fixture import build, cases, digest
+from sverka.server import budget_results, label_results
 
 ROOT = Path(__file__).resolve().parents[1] / "benchmark"
 
 
+class RecordedChoices:
+    def __init__(self, choices):
+        self.choices = iter(choices)
+
+    def choose(self, inbox, history):
+        rec = next(self.choices)
+        if len(inbox) != rec["size"]:
+            raise AssertionError("Unexpected inbox length")
+        code = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".index(rec["answer"])
+        return code, rec
+
+
 class PublishedTests(unittest.TestCase):
+    def test_charts_follow_the_selected_sample(self):
+        summary = json.loads((ROOT / "results/summary.json").read_text())
+        budgets = budget_results()
+        for split in ("all", "dev", "holdout"):
+            self.assertEqual(set(budgets[split]), {"36", "60", "96"})
+            for mode in ("shared", "adaptive"):
+                self.assertAlmostEqual(budgets[split]["60"][mode], summary[split]["modes"][mode]["hit"])
+        self.assertAlmostEqual(budgets["all"]["36"]["shared"], 166 / 500)
+        self.assertAlmostEqual(budgets["holdout"]["36"]["adaptive"], 100 / 200)
+        labels = label_results()
+        self.assertAlmostEqual(labels["original"]["both"], budgets["all"]["60"]["adaptive"])
+        self.assertAlmostEqual(labels["rotated"]["queue"], labels["original"]["queue"])
+
     def test_recompute_5000(self):
         actual = series()
         with (ROOT / "results/episodes.csv").open() as f:
@@ -34,18 +60,9 @@ class PublishedTests(unittest.TestCase):
         for e in episodes:
             c = by_id[e["gguf"]["case"]]
             b, a = build(c)
-            choices = iter(e["choices"])
-
-            class Recorded:
-                def choose(self, inbox, history):
-                    rec = next(choices)
-                    if len(inbox) != rec["size"]:
-                        raise AssertionError("Unexpected inbox length")
-                    code = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789".index(rec["answer"])
-                    return code, rec
-
-            report = run(b, model=Recorded())
-            self.assertIsNone(next(choices, None))
+            model = RecordedChoices(e["choices"])
+            report = run(b, model=model)
+            self.assertIsNone(next(model.choices, None))
             self.assertEqual(e["refs"], [step["ref"] for step in report["log"] if step["stage"] == "inspect"])
             self.assertEqual(e["gguf"], dict(row(c, 0, report, a), mode="gguf"))
             for m in ("shared", "adaptive"):

@@ -38,11 +38,19 @@ const base = "http://127.0.0.1:" + Number(process.argv[2] || 8765);
     assert.equal(await p.locator(".matrix button").count(), 100);
     assert.equal(await value(".hero strong"), "68,6%");
     assert.deepEqual(await p.locator(".outcome tbody tr:nth-child(2) td").allTextContents(), ["42", "76", "118"]);
-    assert.deepEqual(await p.locator(".label-study tbody tr:last-child td").allTextContents(), ["", "68,6%", "51,9%", "−16,7"]);
+    assert.deepEqual(await p.locator(".study tbody tr:last-child td").allTextContents(), ["", "68,6%", "51,9%", "−16,7"]);
+    await click('[data-action="study"][data-value="budget"]');
+    assert.deepEqual(await p.locator(".study tbody td").allTextContents(), [
+      "", "33,2%", "49,0%", "+15,8", "", "58,4%", "68,6%", "+10,2", "", "85,2%", "87,0%", "+1,8",
+    ]);
+    assert.match(await download('.study a[download]'), /^cap,cue,split,mode/);
+    await click('[data-action="study"][data-value="labels"]');
     await click("[data-action=scope][data-value=holdout]");
     assert.equal(await value(".hero strong"), "69,0%");
-    assert.equal(await p.locator(".label-study").count(), 0);
+    assert.equal(await p.locator('[data-study="labels"]').count(), 0);
+    assert.deepEqual(await p.locator(".study tbody tr:first-child td").allTextContents(), ["", "32,0%", "50,0%", "+18,0"]);
     await click("[data-action=engine][data-value=model]");
+    assert.equal(await p.locator(".study").count(), 0);
     await click("[data-action=scope][data-value=all]");
     assert.equal(await value(".hero strong"), "57,0%");
     await click("[data-action=engine][data-value=base]");
@@ -164,7 +172,7 @@ const base = "http://127.0.0.1:" + Number(process.argv[2] || 8765);
     for (const width of [1440, 1024, 800, 768, 660, 390, 320, 375]) {
       await p.setViewportSize({ width, height: 812 });
       assert.ok(await p.evaluate(() => document.body.scrollWidth <= innerWidth), `Page overflows at ${width}px`);
-      const overflow = await p.locator(".outcome th, .outcome td, .label-study th, .label-study td, .axis, .plot").evaluateAll(
+      const overflow = await p.locator(".outcome th, .outcome td, .study th, .study td, .axis, .plot").evaluateAll(
         (nodes) => nodes.filter((n) => n.clientWidth && n.scrollWidth > n.clientWidth + 1).map((n) => n.innerText),
       );
       assert.deepEqual(overflow, [], `Clipped chart at ${width}px`);

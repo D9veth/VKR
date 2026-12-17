@@ -65,6 +65,7 @@ const measures = {
 };
 const app = {
   scope: "all",
+  study: "labels",
   metric: "hit",
   engine: "base",
   focusMode: "adaptive",
@@ -173,7 +174,7 @@ function dash() {
    ${base ? heat(group) : modelDetail(p.model)}
    <section class="card overview-bottom">${cardHead("Сводная таблица", base ? "Пять перестановок входной очереди" : "Одна перестановка на конфигурацию", file("CSV", base ? "episodes.csv" : "mistral.csv"))}
     ${metricsTable(r, labels)}</section>
-   ${base && app.scope === "all" ? labelStudy(p.labels) : ""}`;
+   ${base ? sensitivityStudy(p) : ""}`;
 }
 function metricValue(key, n) {
   return ["hit", "fpr", "coverage"].includes(key) ? pct(n) : fmt(n, 2);
@@ -214,22 +215,36 @@ function breakdown(v) {
    <div class="divider">Точность заявок<b>${fmt(v.tp)} из ${fmt(v.tp + v.fp)}<span>${pct(v.precision)}</span></b></div>`;
 }
 
-function labelStudy(data) {
-  const names = { queue: "Порядок поступления", history: "Только история", cue: "Только метка", both: "Метка и история" };
-  const rows = Object.entries(names).map(([id, label]) => {
-    const original = data.original[id] * 100;
-    const rotated = data.rotated[id] * 100;
-    const delta = rotated - original;
-    const mark = (v) => (v - 40) / 40 * 100;
-    const graph = `<div class="pair-scale" aria-hidden="true" style="--a:${mark(original)}%;--b:${mark(rotated)}%"><i></i></div>`;
-    return `<tr><th scope="row">${label}</th><td>${graph}</td>
-      <td>${fmt(original, 1)}%</td><td>${fmt(rotated, 1)}%</td><td>${signed(delta).replace("-", "−")}</td></tr>`;
+function sensitivityStudy(pilot) {
+  const all = app.scope === "all";
+  const budget = !all || app.study === "budget";
+  const title = budget ? "Влияние бюджета на долю попаданий" : "Влияние меток на долю попаданий";
+  const n = pilot.base[app.scope].modes.shared.positives;
+  const note = budget
+    ? `В обоих режимах доступен общий контекст. На каждый бюджет приходится ${fmt(n)} эпизодов с изменением.`
+    : `${fmt(n)} эпизодов с изменением. Для каждой очереди взято среднее по всем циклическим сдвигам, включая исходное положение.`;
+  const controls = all ? segmented({ labels: "Метки", budget: "Бюджет" }, app.study, "study") : "";
+  const csv = file("CSV", budget ? "sensitivity.csv" : "ablation.csv");
+  const labels = { queue: "Порядок поступления", history: "Только история", cue: "Только метка", both: "Метка и история" };
+  const pairs = budget
+    ? Object.entries(pilot.budgets[app.scope]).map(([cap, v]) => [cap + " ед.", v.shared, v.adaptive])
+    : Object.entries(labels).map(([key, name]) => [name, pilot.labels.original[key], pilot.labels.rotated[key]]);
+  const captions = budget ? ["Бюджет", "Очередь", "Приоритет"] : ["Выбор сообщения", "Исходно", "По сдвигам"];
+  const ticks = budget ? [0, 25, 50, 75, 100] : [40, 50, 60, 70, 80];
+  const mark = (v) => ((100 * v - ticks[0]) / (ticks.at(-1) - ticks[0])) * 100;
+  const rows = pairs.map(([label, a, b]) => {
+    const graph = `<div class="pair-scale" aria-hidden="true" style="--a:${mark(a)}%;--b:${mark(b)}%"><i></i></div>`;
+    return `<tr><th scope="row">${esc(label)}</th><td>${graph}</td>
+      <td>${pct(a)}</td><td>${pct(b)}</td><td>${signed(100 * (b - a)).replace("-", "−")}</td></tr>`;
   });
-  return `<section class="card label-study">
-    ${cardHead("Влияние меток на долю попаданий", "500 эпизодов с изменением. Для каждой очереди взято среднее по всем циклическим сдвигам, включая исходное положение.", file("CSV", "ablation.csv"))}
-    <div class="scroll"><table aria-label="Доля попаданий до и после сдвига меток">
-      <thead><tr><th>Выбор сообщения</th><th><div class="pair-axis">${[40,50,60,70,80].map(x=>`<span>${x}%</span>`).join("")}</div></th>
-        <th><i class="pair-symbol"></i>Исходно</th><th><i class="pair-symbol shifted"></i>По сдвигам</th><th>Разница, п. п.</th></tr></thead>
+  return `<section class="card study" data-study="${budget ? "budget" : "labels"}">
+    ${cardHead(title, note, controls + csv)}
+    <div class="scroll"><table aria-label="${title}">
+      <thead><tr><th scope="col">${captions[0]}</th>
+        <th aria-hidden="true"><div class="pair-axis">${ticks.map((x) => `<span>${x}%</span>`).join("")}</div></th>
+        <th scope="col"><i class="pair-symbol"></i>${captions[1]}</th>
+        <th scope="col"><i class="pair-symbol shifted"></i>${captions[2]}</th>
+        <th scope="col">Разница, п. п.</th></tr></thead>
       <tbody>${rows.join("")}</tbody></table></div></section>`;
 }
 function heat(group) {
@@ -833,7 +848,13 @@ async function handleClick(el) {
   const a = el.dataset.action,
     v = el.dataset.value;
   if (await platformClick(el)) return;
-  if (["scope", "engine", "focus"].includes(a)) {
+  if (["scope", "engine", "focus", "study"].includes(a)) {
+    if (a === "study") {
+      app.study = v;
+      main.querySelector(".study").outerHTML = sensitivityStudy(app.pilot);
+      main.querySelector('.study [aria-pressed="true"]').focus({ preventScroll: true });
+      return;
+    }
     if (a === "scope") app.scope = v;
     if (a === "engine") {
       app.engine = v;

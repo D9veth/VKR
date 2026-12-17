@@ -71,6 +71,17 @@ def label_results():
     return values
 
 
+def budget_results():
+    """Both arms reuse context. Only the message order and the budget vary."""
+    values = {"all": {}, "dev": {}, "holdout": {}}
+    with (DATA / "results/sensitivity.csv").open(newline="", encoding="utf-8") as stream:
+        for row in csv.DictReader(stream):
+            if row["cue"] == "normal" and row["mode"] in ("shared", "adaptive"):
+                pair = values[row["split"]].setdefault(row["cap"], {})
+                pair[row["mode"]] = float(row["hit"])
+    return values
+
+
 def status(journal):
     items = {"web": {"ok": journal.storage.ready(), "database": "PostgreSQL"}}
     for name in PORTS:
@@ -182,7 +193,7 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/pilot":
                 main = read_data("results/summary.json")
                 llm = read_data("mistral/summary.json") if (DATA / "mistral/summary.json").is_file() else None
-                return self.send(dict(base=main, model=llm, labels=label_results()))
+                return self.send(dict(base=main, model=llm, labels=label_results(), budgets=budget_results()))
             if path == "/api/platform":
                 return self.send(journal.platform())
             query = parse_qs(urlsplit(self.path).query, max_num_fields=12)
