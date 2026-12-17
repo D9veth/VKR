@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 import threading
 from contextlib import contextmanager
-from datetime import timezone
+from datetime import UTC
 from pathlib import Path
 
 import psycopg
@@ -39,7 +39,7 @@ def api_row(cursor):
         row = make_row(values)
         for key in dates:
             if row[key] is not None:
-                row[key] = row[key].astimezone(timezone.utc).isoformat(timespec="milliseconds")
+                row[key] = row[key].astimezone(UTC).isoformat(timespec="milliseconds")
         return row
 
     return convert

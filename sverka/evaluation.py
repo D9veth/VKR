@@ -111,7 +111,7 @@ def summarize(rows, samples=10000):
     paired = [(r["case"], r["repeat"], r["mode"]) for r in rows]
     if len(set(paired)) != len(rows) or len({(r["cap"], r["policy"]) for r in rows}) != 1:
         raise ValueError("Повтор записи или смешаны разные серии")
-    if len(set((a, b) for a, b, _ in paired)) * len(MODES) != len(rows):
+    if len({(a, b) for a, b, _ in paired}) * len(MODES) != len(rows):
         raise ValueError("Для сравнения нужны все режимы")
     grouped = {f: by_mode(batch) for f, batch in sorted(families.items())}
     base = by_mode(rows)

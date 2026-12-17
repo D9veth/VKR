@@ -7,7 +7,7 @@ that can occupy one particular role on the built-in card fixture.
 from __future__ import annotations
 
 import secrets
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from .agents import (
     ACTIONS,
@@ -24,7 +24,7 @@ from .reports import REVIEWS
 
 DEFAULT_PROJECT = "catalog"
 BUSY = ("queued", "running", "paused", "cancelling")
-ROLES_BY_ID = dict(zip(STAGES, ROLES)) | {"general": "Универсальный"}
+ROLES_BY_ID = dict(zip(STAGES, ROLES, strict=True)) | {"general": "Универсальный"}
 SEED_AGENTS = [
     ("intake-01", "inspect"),
     ("rules-01", "plan"),
@@ -35,7 +35,7 @@ SEED_AGENTS += [(f"general-{n:02}", "general") for n in range(1, len(GENERAL) + 
 
 
 def now():
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    return datetime.now(UTC).isoformat(timespec="milliseconds")
 
 
 def uid():
@@ -51,9 +51,7 @@ def name_for(value):
         or not name[0].isalnum()
         or not all(c.isalnum() or c in " _.-()№«»" for c in name)
     ):
-        raise ValueError(
-            "До 48 знаков. Начните с буквы или цифры. Допустимы пробел, точка, дефис и скобки."
-        )
+        raise ValueError("До 48 знаков. Начните с буквы или цифры. Допустимы пробел, точка, дефис и скобки.")
     return name
 
 
@@ -355,9 +353,7 @@ class Registry:
                     source, target, message = rules[action]
                     if row["state"] != source:
                         raise ValueError("Команда не подходит к текущему состоянию агента")
-                    db.execute(
-                        "UPDATE worker SET state=%s,revision=revision+1 WHERE id=%s", (target, agent)
-                    )
+                    db.execute("UPDATE worker SET state=%s,revision=revision+1 WHERE id=%s", (target, agent))
                 record(db, "agent", message, worker=agent)
         self.dispatch()
         return {"updated": len(selection)}

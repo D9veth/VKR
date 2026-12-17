@@ -25,7 +25,7 @@ def address(name):
     if os.getenv(key):
         host, port = os.environ[key].rsplit(":", 1)
         return host, int(port)
-    return "127.0.0.1", int(os.getenv("SVERKA_PORT", ROOT_PORT)) + PORTS[name]
+    return "127.0.0.1", int(os.getenv("SVERKA_PORT", str(ROOT_PORT))) + PORTS[name]
 
 
 class ServiceError(RuntimeError):
@@ -141,7 +141,7 @@ class Manager:
             if not self.model:
                 from .local_model import LocalModel
 
-                self.model = LocalModel(path, gpu=int(os.getenv("SVERKA_GPU", 0)))
+                self.model = LocalModel(path, gpu=int(os.getenv("SVERKA_GPU", "0")))
             return self.model
 
     def handle(self, path, data):

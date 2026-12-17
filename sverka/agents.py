@@ -23,7 +23,9 @@ ACTIONS = ("Открыть карточку", "Вычислить правило
 COST = (2, 3, 4, 3)  # includes one scheduling unit per operation
 BUDGET = 60
 GENERAL = tuple(f"general{i + 1}" for i in range(4))
-POSITIONS = dict(zip(STAGES, ROLES)) | {slot: f"Универсальный {i + 1}" for i, slot in enumerate(GENERAL)}
+POSITIONS = dict(zip(STAGES, ROLES, strict=True)) | {
+    slot: f"Универсальный {i + 1}" for i, slot in enumerate(GENERAL)
+}
 
 
 def requirements(mode):

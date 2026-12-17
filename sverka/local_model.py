@@ -38,7 +38,7 @@ class LocalModel:
             raise ValueError("Размер очереди вне диапазона")
         used = ", ".join(b.replace("П", "G") for b, _, _ in history) or "none"
         lines = []
-        for tag, t in zip(codes, inbox):
+        for tag, t in zip(codes, inbox, strict=False):
             level = ("normal", "update", "warning")[CUES.index(t.cue)]
             origin = ("index", "feed", "archive")[ORIGINS.index(t.origin)]
             lines.append(f"{tag} {t.bundle.replace('П', 'G')} {level} {origin}")

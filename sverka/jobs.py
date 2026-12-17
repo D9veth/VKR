@@ -177,9 +177,7 @@ def compare(args):
 def batch(opts, tick, team=None, previous=None):
     rows = previous or []
     work = [
-        (c, rep)
-        for c in cases(opts["seed"], opts["pairs"], opts["split"])
-        for rep in range(opts["repeats"])
+        (c, rep) for c in cases(opts["seed"], opts["pairs"], opts["split"]) for rep in range(opts["repeats"])
     ]
     total = len(work) * len(MODES)
     if len(rows) % len(MODES) or len(rows) > total:
@@ -196,7 +194,9 @@ def batch(opts, tick, team=None, previous=None):
                 budget=opts["budget"],
                 modes=list(MODES),
                 team=team,
-                items=[dict(board=b.export(), repeat=n) for (_, n), (b, _) in zip(chunk, sessions)],
+                items=[
+                    dict(board=b.export(), repeat=n) for (_, n), (b, _) in zip(chunk, sessions, strict=True)
+                ],
             ),
         )
         counts = []
@@ -352,9 +352,7 @@ class Journal(Registry):
                 else:
                     db.execute("UPDATE job SET hold=true WHERE id=%s", (ident,))
                     label = "Пауза после текущего действия"
-            elif state == "paused" and (
-                action == "resume" or action == "step" and item["kind"] == "single"
-            ):
+            elif state == "paused" and (action == "resume" or action == "step" and item["kind"] == "single"):
                 db.execute(
                     "UPDATE job SET state='queued',stepwise=%s,hold=false WHERE id=%s",
                     (action == "step", ident),
