@@ -50,6 +50,42 @@ class PlatformTest(unittest.TestCase):
     def action(self, action, *agents, **extra):
         return self.j.change_workers(dict(action=action, items=[item(a) for a in agents], **extra))
 
+    def test_resuming_one_of_two_paused_jobs_after_restart(self):
+        current = self.start(stepwise=True)
+        for n in range(1, 9):
+            checkpoint = self.wait(current, "paused")
+            self.assertEqual(len(checkpoint["live"]), n)
+            if n < 8:
+                self.j.control(current, "step")
+        waiting = self.start(stepwise=True)
+        self.assertEqual(self.j.get(waiting)["state"], "queued")
+        self.j.control(waiting, "pause")
+        self.j.shutdown()
+        self.j = Journal(self.dsn)
+        self.assertEqual(self.j.get(current)["live"], checkpoint["live"])
+        self.j.control(current, "resume")
+        done = self.wait(current)
+        self.assertEqual(done["result"]["log"][:8], checkpoint["live"])
+        self.assertEqual(len(done["result"]["log"]), 10)
+        self.assertEqual(sum(member["steps"] for member in done["team"]), 10)
+        self.assertEqual(sum(member["units"] for member in done["team"]), 33)
+        idle = self.j.get(waiting)
+        self.assertEqual((idle["state"], idle["team"], idle["live"]), ("paused", [], []))
+
+    def test_replaced_dispatcher_cannot_write(self):
+        with self.assertRaisesRegex(RuntimeError, "уже открыт"):
+            Journal(self.dsn)
+        self.j.storage.owner.close()
+        self.assertTrue(self.j.storage.ready())
+        self.j.storage.owner.close()
+        successor = Journal(self.dsn)
+        self.addCleanup(successor.shutdown)
+        self.assertFalse(self.j.storage.ready())
+        with self.assertRaisesRegex(RuntimeError, "передан другому"):
+            self.j.change_project({"name": "Новый проект"})
+        self.assertEqual(len(successor.platform()["projects"]), 1)
+        self.assertTrue(successor.storage.ready())
+
     def test_checkpoint_exact_and_stable_names(self):
         for mode, engine in [(m, "rules") for m in MODES] + [("adaptive", "replay")]:
             with self.subTest(mode=mode, engine=engine):
