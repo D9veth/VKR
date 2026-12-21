@@ -2337,7 +2337,7 @@ dialog code {
     grid-template-columns: minmax(0, 1.25fr) minmax(308px, 1fr);
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .study th,
   .study td {
     white-space: normal;
@@ -2360,6 +2360,13 @@ dialog code {
   .study .cardhead .actions {
     width: 100%;
     justify-content: space-between;
+  }
+  .study .segment {
+    width: auto;
+    flex: 1 1 auto;
+  }
+  .study .segment button {
+    padding-inline: 5px;
   }
   .study tr > :nth-child(2),
   .study .pair-symbol {

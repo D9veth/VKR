@@ -169,10 +169,10 @@ const base = "http://127.0.0.1:" + Number(process.argv[2] || 8765);
     assert.equal(result.result.report.hash, summary.all.hash);
     await click('a[href="#overview"]');
     await wait(".matrix");
-    for (const width of [1440, 1024, 800, 768, 660, 390, 320, 375]) {
+    for (const width of [1440, 1024, 960, 800, 768, 660, 390, 320, 375]) {
       await p.setViewportSize({ width, height: 812 });
       assert.ok(await p.evaluate(() => document.body.scrollWidth <= innerWidth), `Page overflows at ${width}px`);
-      const overflow = await p.locator(".outcome th, .outcome td, .study th, .study td, .axis, .plot").evaluateAll(
+      const overflow = await p.locator(".outcome th, .outcome td, .study th, .study td, .study .scroll, .axis, .plot").evaluateAll(
         (nodes) => nodes.filter((n) => n.clientWidth && n.scrollWidth > n.clientWidth + 1).map((n) => n.innerText),
       );
       assert.deepEqual(overflow, [], `Clipped chart at ${width}px`);

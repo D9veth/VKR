@@ -244,7 +244,7 @@ function sensitivityStudy(pilot) {
         <th aria-hidden="true"><div class="pair-axis">${ticks.map((x) => `<span>${x}%</span>`).join("")}</div></th>
         <th scope="col"><i class="pair-symbol"></i>${captions[1]}</th>
         <th scope="col"><i class="pair-symbol shifted"></i>${captions[2]}</th>
-        <th scope="col">Разница, п. п.</th></tr></thead>
+        <th scope="col">Разница, п.&nbsp;п.</th></tr></thead>
       <tbody>${rows.join("")}</tbody></table></div></section>`;
 }
 function heat(group) {
