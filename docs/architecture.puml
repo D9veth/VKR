@@ -1,0 +1,36 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 19
+skinparam defaultFontColor #142334
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultTextAlignment center
+skinparam componentStyle uml2
+skinparam componentBorderColor #263B50
+skinparam componentBackgroundColor white
+skinparam databaseBorderColor #263B50
+skinparam databaseBackgroundColor white
+skinparam ArrowColor #334A5F
+skinparam ArrowFontSize 16
+skinparam ArrowFontColor #182C3D
+skinparam componentBorderThickness 1.1
+skinparam nodesep 34
+skinparam ranksep 58
+
+component "Веб-клиент\nв браузере" as browser
+component "Сервер приложения\nи диспетчер" as web #EEF2F6
+database "Журнал проверок\nPostgreSQL" as db
+component "Анализ\nисходного кода" as source
+component "Управление\nагентами" as agents
+component "Учебный стенд\n«Картотека»" as stand
+component "Обработка\nотчётов" as reports
+
+browser -right-> web : HTTP
+web -right-> db : SQL
+web -down-> source : Разбор правила
+web --> agents : Шаг\nпроверки
+web ---> stand : Управление сеансом
+web --> reports : Сверка с эталоном
+agents -down-> stand : Чтение
+@enduml

@@ -1,0 +1,80 @@
+@startuml
+hide circle
+hide methods
+hide stereotypes
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam classFontName Arial
+skinparam classAttributeFontName Arial
+skinparam classFontStyle bold
+skinparam classFontSize 17
+skinparam classAttributeFontSize 15
+skinparam classHeaderBackgroundColor #EEF2F6
+skinparam classBackgroundColor white
+skinparam classBorderColor #263B50
+skinparam defaultFontColor #142334
+skinparam ArrowColor #334A5F
+skinparam linetype ortho
+skinparam nodesep 48
+skinparam ranksep 54
+entity "project" as project {
+  * id : text
+  --
+  name : text
+  revision : integer
+}
+entity "job" as job {
+  * id : text
+  --
+  project : text
+  parent : text → job.id
+  state : text
+  config : jsonb
+  cursor : jsonb
+  result : jsonb
+}
+entity "worker" as worker {
+  * id : text
+  --
+  name : text
+  role : text
+  state : text
+  revision : integer
+}
+entity "assignment" as assignment {
+  * id : bigint
+  --
+  job : text
+  worker : text
+  slot : text
+  name : text
+  role : text
+  steps : integer
+  units : integer
+}
+entity "event" as event {
+  * seq : bigint
+  --
+  project : text
+  job : text
+  worker : text
+  kind : text
+  data : jsonb
+}
+entity "issue" as issue {
+  * id : text
+  --
+  job : text
+  card : text
+  evidence : jsonb
+  review : text
+  version : integer
+}
+project ||-right-o{ job
+job ||-right-o{ assignment
+assignment }o-down-|| worker
+job ||-up-o{ issue
+job |o-down-o{ event
+project |o--o{ event
+worker |o-left-o{ event
+@enduml

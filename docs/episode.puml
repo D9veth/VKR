@@ -1,0 +1,52 @@
+@startuml
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam defaultFontColor #142334
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam sequence {
+  ArrowColor #334A5F
+  LifeLineBorderColor #7A8895
+  ParticipantBorderColor #263B50
+  ParticipantBackgroundColor white
+  GroupBorderColor #7A8895
+  GroupBackgroundColor #EEF2F6
+  GroupBodyBackgroundColor white
+  GroupHeaderFontSize 13
+  MessageAlignment center
+  MessageAlign center
+}
+skinparam DatabaseBackgroundColor #FFFFFF
+skinparam DatabaseBorderColor #263B50
+hide footbox
+participant "Браузер" as ui
+database "PostgreSQL" as db
+participant "web" as web #EEF2F6
+participant "source" as src
+participant "agents" as agents
+participant "stand" as stand
+participant "reports" as reports
+ui -> web : POST /api/runs
+web -> db : Регистрация проверки
+web -> db : Назначение команды
+web --> ui : 202 · идентификатор
+web -> stand : /open
+stand --> web : Сеанс, очередь, эталон
+web -> src : /inspect
+src --> web : Правило и его версия
+loop До остановки эпизода
+  web -> agents : /advance без эталона
+  agents -> stand : Одна операция
+  stand --> agents : Наблюдение
+  agents --> web : Шаг и состояние
+  web -> db : Запись шага и затрат
+end
+web -> reports : /process · результат и эталон
+reports --> web : Оценка и группы наблюдений
+web -> stand : /close
+web -> db : Отчёт и замечания
+ui -> web : GET /api/runs/{id}
+web -> db : Чтение отчёта
+web --> ui : Отчёт, состав и события
+@enduml

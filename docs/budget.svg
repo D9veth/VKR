@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 460" width="960" height="460" role="img" aria-labelledby="title desc">
+<title id="title">Доля попаданий при трёх значениях бюджета</title>
+<desc id="desc">Фиксированный и адаптивный порядок при общем контексте. Измерения при бюджете 36, 60 и 96 условных единиц на эпизод.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#172535">
+<text x="16" y="30" font-size="21" text-anchor="start">Доля попаданий, %</text>
+<path d="M76 374 L928 374" stroke="#485566" stroke-width="1.5"/>
+<text x="60" y="381" font-size="20" text-anchor="end">0</text>
+<path d="M76 314 L928 314" stroke="#CBD1D8" stroke-width="1.5"/>
+<text x="60" y="321" font-size="20" text-anchor="end">20</text>
+<path d="M76 254 L928 254" stroke="#CBD1D8" stroke-width="1.5"/>
+<text x="60" y="261" font-size="20" text-anchor="end">40</text>
+<path d="M76 194 L928 194" stroke="#CBD1D8" stroke-width="1.5"/>
+<text x="60" y="201" font-size="20" text-anchor="end">60</text>
+<path d="M76 134 L928 134" stroke="#CBD1D8" stroke-width="1.5"/>
+<text x="60" y="141" font-size="20" text-anchor="end">80</text>
+<path d="M76 74 L928 74" stroke="#CBD1D8" stroke-width="1.5"/>
+<text x="60" y="81" font-size="20" text-anchor="end">100</text>
+<path d="M76 74 L76 374" stroke="#485566" stroke-width="1.5"/>
+<rect x="319" y="13" width="25" height="17" fill="#E1E6EB" stroke="#172535" stroke-width="1.2"/>
+<text x="355" y="30" font-size="21" text-anchor="start">Фиксированный порядок</text>
+<rect x="137" y="274.4" width="78" height="99.6" fill="#E1E6EB" stroke="#172535" stroke-width="1.2"/>
+<rect x="148" y="243.4" width="56" height="24" fill="white"/>
+<text x="176" y="262.4" font-size="21" text-anchor="middle">33,2</text>
+<text x="220" y="405" font-size="21" text-anchor="middle">36</text>
+<rect x="419" y="198.8" width="78" height="175.2" fill="#E1E6EB" stroke="#172535" stroke-width="1.2"/>
+<rect x="430" y="167.8" width="56" height="24" fill="white"/>
+<text x="458" y="186.8" font-size="21" text-anchor="middle">58,4</text>
+<text x="502" y="405" font-size="21" text-anchor="middle">60</text>
+<rect x="701" y="118.4" width="78" height="255.6" fill="#E1E6EB" stroke="#172535" stroke-width="1.2"/>
+<rect x="712" y="87.4" width="56" height="24" fill="white"/>
+<text x="740" y="106.4" font-size="21" text-anchor="middle">85,2</text>
+<text x="784" y="405" font-size="21" text-anchor="middle">96</text>
+<rect x="652" y="13" width="25" height="17" fill="#1E4E79" stroke="#172535" stroke-width="1.2"/>
+<text x="688" y="30" font-size="21" text-anchor="start">Адаптивный порядок</text>
+<rect x="225" y="227" width="78" height="147" fill="#1E4E79" stroke="#172535" stroke-width="1.2"/>
+<rect x="236" y="196" width="56" height="24" fill="white"/>
+<text x="264" y="215" font-size="21" text-anchor="middle">49,0</text>
+<rect x="507" y="168.2" width="78" height="205.8" fill="#1E4E79" stroke="#172535" stroke-width="1.2"/>
+<rect x="518" y="137.2" width="56" height="24" fill="white"/>
+<text x="546" y="156.2" font-size="21" text-anchor="middle">68,6</text>
+<rect x="789" y="113" width="78" height="261" fill="#1E4E79" stroke="#172535" stroke-width="1.2"/>
+<rect x="800" y="82" width="56" height="24" fill="white"/>
+<text x="828" y="101" font-size="21" text-anchor="middle">87,0</text>
+<text x="501" y="444" font-size="21" text-anchor="middle">Бюджет на эпизод, усл. ед.</text>
+</g>
+</svg>

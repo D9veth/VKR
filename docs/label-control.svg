@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 314" width="960" height="314" role="img" aria-labelledby="title desc">
+<title id="title">Влияние меток на выбор сообщения</title>
+<desc id="desc">Доля попаданий при исходных метках и в среднем по всем циклическим сдвигам. Совпадающие точки обозначены кругом внутри квадрата.</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Arial, Liberation Sans, sans-serif" fill="#172535">
+<text x="10" y="30" font-size="21" text-anchor="start">Порядок выбора</text>
+<text x="465" y="30" font-size="21" text-anchor="middle">Доля попаданий, %</text>
+<circle cx="695" cy="23" r="6.5" fill="#1E4E79"/>
+<text x="711" y="30" font-size="20" text-anchor="start">Исходно</text>
+<rect x="805" y="14" width="18" height="18" fill="white" stroke="#485566" stroke-width="2.5"/>
+<text x="830" y="30" font-size="20" text-anchor="start">По сдвигам</text>
+<path d="M8 46 L949 46" stroke="#172535" stroke-width="1.6"/>
+<path d="M275 58 L275 266" stroke="#CBD1D8" stroke-width="1"/>
+<text x="275" y="299" font-size="20" text-anchor="middle">40</text>
+<path d="M370 58 L370 266" stroke="#CBD1D8" stroke-width="1"/>
+<text x="370" y="299" font-size="20" text-anchor="middle">50</text>
+<path d="M465 58 L465 266" stroke="#CBD1D8" stroke-width="1"/>
+<text x="465" y="299" font-size="20" text-anchor="middle">60</text>
+<path d="M560 58 L560 266" stroke="#CBD1D8" stroke-width="1"/>
+<text x="560" y="299" font-size="20" text-anchor="middle">70</text>
+<path d="M655 58 L655 266" stroke="#CBD1D8" stroke-width="1"/>
+<text x="655" y="299" font-size="20" text-anchor="middle">80</text>
+<path d="M275 266 L655 266" stroke="#485566" stroke-width="1.5"/>
+<text x="10" y="90" font-size="21" text-anchor="start">Порядок поступления</text>
+<path d="M449.8 83 L449.8 83" stroke="#485566" stroke-width="2.2"/>
+<rect x="440.8" y="74" width="18" height="18" fill="white" stroke="#485566" stroke-width="2.5"/>
+<circle cx="449.8" cy="83" r="6.5" fill="#1E4E79"/>
+<text x="753" y="90" font-size="21" text-anchor="middle">58,4</text>
+<text x="880" y="90" font-size="21" text-anchor="middle">58,4</text>
+<text x="10" y="142" font-size="21" text-anchor="start">Только история</text>
+<path d="M419.4 135 L419.4 135" stroke="#485566" stroke-width="2.2"/>
+<rect x="410.4" y="126" width="18" height="18" fill="white" stroke="#485566" stroke-width="2.5"/>
+<circle cx="419.4" cy="135" r="6.5" fill="#1E4E79"/>
+<text x="753" y="142" font-size="21" text-anchor="middle">55,2</text>
+<text x="880" y="142" font-size="21" text-anchor="middle">55,2</text>
+<text x="10" y="194" font-size="21" text-anchor="start">Только метка</text>
+<path d="M565.7 187 L359.411 187" stroke="#485566" stroke-width="2.2"/>
+<rect x="350.411" y="178" width="18" height="18" fill="white" stroke="#485566" stroke-width="2.5"/>
+<circle cx="565.7" cy="187" r="6.5" fill="#1E4E79"/>
+<text x="753" y="194" font-size="21" text-anchor="middle">70,6</text>
+<text x="880" y="194" font-size="21" text-anchor="middle">48,9</text>
+<text x="10" y="246" font-size="21" text-anchor="start">Метка и история</text>
+<path d="M546.7 239 L387.937 239" stroke="#485566" stroke-width="2.2"/>
+<rect x="378.937" y="230" width="18" height="18" fill="white" stroke="#485566" stroke-width="2.5"/>
+<circle cx="546.7" cy="239" r="6.5" fill="#1E4E79"/>
+<text x="753" y="246" font-size="21" text-anchor="middle">68,6</text>
+<text x="880" y="246" font-size="21" text-anchor="middle">51,9</text>
+</g>
+</svg>
