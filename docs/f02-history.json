@@ -1,0 +1,634 @@
+{
+  "report": {
+    "counts": {
+      "always": {
+        "calls": 16,
+        "errors": 0
+      },
+      "id": {
+        "calls": 1,
+        "errors": 11
+      },
+      "read": {
+        "calls": 2,
+        "errors": 0
+      },
+      "revision": {
+        "calls": 2,
+        "errors": 1
+      },
+      "static": {
+        "calls": 3,
+        "errors": 0
+      }
+    },
+    "initial": {
+      "archived": true,
+      "consent": true,
+      "copies": 1,
+      "day": 2,
+      "editor": false,
+      "expires": 2,
+      "granted": false,
+      "kind": "текст",
+      "locked": false,
+      "marked": false,
+      "member": true,
+      "owner": false,
+      "revision": 8,
+      "seen": 7
+    },
+    "key": "5C07C98",
+    "schemes": {
+      "always": "Без повторного использования",
+      "id": "Только номер карточки",
+      "read": "Фактически прочитанные поля",
+      "revision": "Номер и редакция",
+      "static": "Все поля правила"
+    },
+    "steps": [
+      {
+        "after": null,
+        "before": null,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": true
+          },
+          "id": {
+            "computed": true,
+            "value": true
+          },
+          "read": {
+            "computed": true,
+            "value": true
+          },
+          "revision": {
+            "computed": true,
+            "value": true
+          },
+          "static": {
+            "computed": true,
+            "value": true
+          }
+        },
+        "expected": true,
+        "field": null,
+        "fields": [
+          "locked",
+          "member"
+        ],
+        "n": 0
+      },
+      {
+        "after": 3,
+        "before": 2,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": true
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": true
+          },
+          "revision": {
+            "computed": false,
+            "value": true
+          },
+          "static": {
+            "computed": false,
+            "value": true
+          }
+        },
+        "expected": true,
+        "field": "day",
+        "fields": [
+          "locked",
+          "member"
+        ],
+        "n": 1
+      },
+      {
+        "after": true,
+        "before": false,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": true
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": true
+          },
+          "revision": {
+            "computed": false,
+            "value": true
+          },
+          "static": {
+            "computed": false,
+            "value": true
+          }
+        },
+        "expected": true,
+        "field": "granted",
+        "fields": [
+          "locked",
+          "member"
+        ],
+        "n": 2
+      },
+      {
+        "after": null,
+        "before": null,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": true
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": true
+          },
+          "revision": {
+            "computed": false,
+            "value": true
+          },
+          "static": {
+            "computed": false,
+            "value": true
+          }
+        },
+        "expected": true,
+        "field": null,
+        "fields": [
+          "locked",
+          "member"
+        ],
+        "n": 3
+      },
+      {
+        "after": false,
+        "before": true,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": true
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": true
+          },
+          "revision": {
+            "computed": false,
+            "value": true
+          },
+          "static": {
+            "computed": false,
+            "value": true
+          }
+        },
+        "expected": true,
+        "field": "consent",
+        "fields": [
+          "locked",
+          "member"
+        ],
+        "n": 4
+      },
+      {
+        "after": false,
+        "before": true,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": true,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": true
+          },
+          "static": {
+            "computed": true,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "member",
+        "fields": [
+          "member"
+        ],
+        "n": 5
+      },
+      {
+        "after": 9,
+        "before": 8,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": true,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "revision",
+        "fields": [
+          "member"
+        ],
+        "n": 6
+      },
+      {
+        "after": true,
+        "before": false,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "marked",
+        "fields": [
+          "member"
+        ],
+        "n": 7
+      },
+      {
+        "after": 9,
+        "before": 7,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "seen",
+        "fields": [
+          "member"
+        ],
+        "n": 8
+      },
+      {
+        "after": false,
+        "before": true,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "archived",
+        "fields": [
+          "member"
+        ],
+        "n": 9
+      },
+      {
+        "after": "обложка",
+        "before": "текст",
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "kind",
+        "fields": [
+          "member"
+        ],
+        "n": 10
+      },
+      {
+        "after": true,
+        "before": false,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "owner",
+        "fields": [
+          "member"
+        ],
+        "n": 11
+      },
+      {
+        "after": true,
+        "before": false,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "editor",
+        "fields": [
+          "member"
+        ],
+        "n": 12
+      },
+      {
+        "after": 2,
+        "before": 1,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "copies",
+        "fields": [
+          "member"
+        ],
+        "n": 13
+      },
+      {
+        "after": true,
+        "before": false,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": true,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "locked",
+        "fields": [
+          "member"
+        ],
+        "n": 14
+      },
+      {
+        "after": 1,
+        "before": 2,
+        "decisions": {
+          "always": {
+            "computed": true,
+            "value": false
+          },
+          "id": {
+            "computed": false,
+            "value": true
+          },
+          "read": {
+            "computed": false,
+            "value": false
+          },
+          "revision": {
+            "computed": false,
+            "value": false
+          },
+          "static": {
+            "computed": false,
+            "value": false
+          }
+        },
+        "expected": false,
+        "field": "expires",
+        "fields": [
+          "member"
+        ],
+        "n": 15
+      }
+    ]
+  },
+  "rule": {
+    "calls": 0,
+    "end": 3,
+    "fields": [
+      "locked",
+      "member"
+    ],
+    "header": "3d36fb447b6ae19d047565047e5c4fd8bebb35f83fe321b945f1029db6936712",
+    "line": 1,
+    "name": "reading_room",
+    "params": [
+      "c"
+    ],
+    "paths": 2,
+    "returns": [
+      3
+    ],
+    "signature": "6a650d21b990465ffc3858a89c91232d4e8f4c91edcc67618c2080abab3ca7ed"
+  },
+  "summary": {
+    "fixture_hash": "c6421c17947a0bc86136a08df8e0010813636f235f7e4164731adda42805df8e",
+    "histories": 900,
+    "modes": {
+      "always": {
+        "affected": 0,
+        "calls": 14400,
+        "errors": 0,
+        "states": 14400
+      },
+      "id": {
+        "affected": 664,
+        "calls": 900,
+        "errors": 4802,
+        "states": 14400
+      },
+      "read": {
+        "affected": 0,
+        "calls": 2612,
+        "errors": 0,
+        "states": 14400
+      },
+      "revision": {
+        "affected": 660,
+        "calls": 1800,
+        "errors": 3425,
+        "states": 14400
+      },
+      "static": {
+        "affected": 0,
+        "calls": 3574,
+        "errors": 0,
+        "states": 14400
+      }
+    },
+    "per_card": 16,
+    "results_hash": "15091f4f0b522150cd15da32e4590f3a1ae2e53a1abd33723b70fa0abce9e34d",
+    "schemes": {
+      "always": "Без повторного использования",
+      "id": "Только номер карточки",
+      "read": "Фактически прочитанные поля",
+      "revision": "Номер и редакция",
+      "static": "Все поля правила"
+    },
+    "version": "sverka-context-1"
+  }
+}
